@@ -1,0 +1,68 @@
+from sqlalchemy import Text
+
+from backend.app.models.all_models import Base
+
+
+EXPECTED_TEXT_COLUMNS = (
+    ("applications", "app_no"),
+    ("applications", "course_of_interest"),
+    ("applications", "lead_source"),
+    ("applications", "lifecycle_status"),
+    ("applications", "review_status"),
+    ("audit_logs", "action"),
+    ("audit_logs", "actor_role"),
+    ("audit_logs", "entity_id"),
+    ("audit_logs", "entity_type"),
+    ("branches", "city"),
+    ("branches", "code"),
+    ("branches", "name"),
+    ("branches", "state"),
+    ("cancellation_details", "reason_code"),
+    ("change_request_details", "change_type"),
+    ("colleges", "code"),
+    ("colleges", "location"),
+    ("colleges", "name"),
+    ("colleges", "state"),
+    ("incentive_ledger", "status"),
+    ("lifecycle_change_details", "requested_status"),
+    ("login_attempts", "phone"),
+    ("notifications", "notification_type"),
+    ("notifications", "title"),
+    ("request_decisions", "acting_capacity"),
+    ("request_decisions", "decision"),
+    ("requests", "request_no"),
+    ("requests", "request_type"),
+    ("requests", "status"),
+    ("roles", "code"),
+    ("roles", "name"),
+    ("stage_events", "data_quality"),
+    ("stage_events", "event_type"),
+    ("stage_update_details", "evidence_reference"),
+    ("student_match_reviews", "match_reason"),
+    ("student_match_reviews", "status"),
+    ("students", "city"),
+    ("students", "email"),
+    ("students", "full_name"),
+    ("students", "parent_name"),
+    ("students", "parent_phone"),
+    ("students", "phone"),
+    ("students", "state"),
+    ("students", "student_no"),
+    ("students", "twelfth_score"),
+    ("team_leadership", "leadership_role"),
+    ("teams", "name"),
+    ("users", "designation"),
+    ("users", "email"),
+    ("users", "employee_code"),
+    ("users", "full_name"),
+    ("users", "password_hash"),
+    ("users", "phone"),
+    ("users", "role_code"),
+    ("workflow_stages", "name"),
+    ("workflow_stages", "stage_type"),
+)
+
+
+def test_catalog_text_columns_match_reference_ddl():
+    for table, column in EXPECTED_TEXT_COLUMNS:
+        assert isinstance(Base.metadata.tables[table].c[column].type, Text), (table, column)

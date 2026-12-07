@@ -1,0 +1,45 @@
+import { AppNotification } from '../types/notification';
+
+export const INITIAL_NOTIFICATIONS: AppNotification[] = [
+  {
+    id: 'NOTIF-01',
+    recipientRoles: ['MANAGER', 'BRANCH_ADMIN', 'SUPER_ADMIN'],
+    title: 'New Application Pending Review',
+    message: 'Harika Chowdary (Mahindra Univ) was submitted by Anil Kumar and requires review.',
+    type: 'PENDING_APPROVAL',
+    timestamp: '15 Oct 2026, 02:10 PM',
+    read: false,
+    link: '/approvals',
+  },
+  {
+    id: 'NOTIF-02',
+    recipientRoles: ['MANAGER', 'BRANCH_ADMIN'],
+    title: 'Pending Change Request',
+    message: 'Anil Kumar requested course change on APP-2026-001 (Sai Praneeth Varma).',
+    type: 'CHANGE_REQUEST',
+    timestamp: '15 Oct 2026, 03:30 PM',
+    read: false,
+    link: '/approvals',
+  },
+  {
+    id: 'NOTIF-03',
+    recipientUserId: 'USR-CALLER-01',
+    recipientRoles: ['CALLER'],
+    title: 'Application Rejected — Action Required',
+    message: 'APP-2026-004 (Tarun Tej Gollapudi) was rejected: Missing parent phone & 12th marks.',
+    type: 'APPLICATION_REJECTED',
+    timestamp: '14 Oct 2026, 05:00 PM',
+    read: false,
+    link: '/applications/APP-2026-004',
+  },
+  {
+    id: 'NOTIF-04',
+    recipientRoles: ['SUPER_ADMIN', 'BRANCH_ADMIN'],
+    title: 'Final Enrollment Achieved',
+    message: 'Sai Praneeth Varma has completed final enrollment at GITAM Deemed University.',
+    type: 'APPLICATION_APPROVED',
+    timestamp: '12 Oct 2026, 02:30 PM',
+    read: true,
+    link: '/applications/APP-2026-001',
+  },
+];

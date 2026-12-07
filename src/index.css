@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #F3F4F1;
+    --bg-surface: #FFFFFF;
+    --line: #E3E5E0;
+    --border-color: #E3E5E0;
+    --border-light: #EFEFEA;
+    --ink: #17202A;
+    --text-primary: #17202A;
+    --muted: #5C6670;
+    --text-secondary: #5C6670;
+    --text-muted: #5C6670;
+    
+    --navy-sidebar: #13283A;
+    --navy-2: #1C3549;
+    --navy-accent: #1F3A56;
+    --accent: #1F3A56;
+    --accent-tint: #E5EBF1;
+    --gold: #C98A24;
+    --gold-tint: #F7EBD8;
+    
+    --ok-text: #1E7344;
+    --ok-bg: #E7F3EC;
+    --warn-text: #9A5B00;
+    --warn-bg: #FBF1E1;
+    --bad-text: #A8271F;
+    --bad-bg: #FBEBEA;
+    --none-text: #5F6873;
+    --none-bg: #EEF0F2;
+    
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Universal tabular figures for numeric consistency */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* IBM Plex Mono strictly for IDs (APP-, STU-, REQ-) */
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle, functional scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E3E5E0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E3E5E0;
+}
